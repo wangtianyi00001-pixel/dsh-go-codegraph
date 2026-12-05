@@ -165,7 +165,7 @@ test('dsh-go：注册面板，视图能画出来，动作可用', async () => {
 
   // 搜索走后台，立刻返回 refresh，结果是之后刷新的
   const scope = { sessionId: 's1' }
-  const res = panel.actions.search(scope, { value: { q: 'buildView' } })
+  const res = await panel.actions.search(scope, { value: { q: 'buildView' } })
   assert.deepEqual(res, { refresh: true })
   await new Promise((resolve) => setTimeout(resolve, 600))
   const after = panel.view(scope, { locale: 'zh-CN' })
