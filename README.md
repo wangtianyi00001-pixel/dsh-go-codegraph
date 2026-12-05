@@ -54,6 +54,17 @@ dsh plugin --profile web add "$DSH_HOME/dsh-go/plugins/dsh-go-codegraph"
 { "exclude": ["deepinfer/"] }
 ```
 
+## 🧾 同步日志
+
+每次同步都会往 `$DSH_HOME/cache/dsh-go-codegraph/sync.log` 追加一行 JSON：
+
+```json
+{"at":"2026-12-05T08:00:00.000Z","trigger":"panel:sync","cwd":"/root/workspace","ms":1832,"ok":true}
+```
+
+`trigger` 只有四种：`panel:sync`（面板点同步）、`tool:explore|node|impact|status`（工具调用前的 TTL 补同步）、`init`（首次建索引）。
+所以「索引时间自己走了」时，看这个文件就能知道是谁触发的。面板上的「同步日志」按钮会复制它的路径。
+
 ## ⚙️ 配置
 
 | 🔧 键 | 默认 | 说明 |
