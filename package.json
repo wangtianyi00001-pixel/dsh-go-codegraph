@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-codegraph",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "main": "lib/index.js",
   "description": "🗺️ dsh 插件：给 agent 装一张本地代码图谱（explore / node / impact），手机上一条状态条加一块搜索面板",
