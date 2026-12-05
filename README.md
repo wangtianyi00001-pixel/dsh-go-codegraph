@@ -1,5 +1,7 @@
 # 🗺️ dsh-go-codegraph
 
+> **0.1.2** 🧾 同步日志 + 面板即时刷新：动作触发的同步/复制会广播给所有面板订阅者，`索引时间` 点完当场变，不用划开重进。
+
 **给 DSH 装一张本地代码图谱**：让 agent 一次拿到「真实源码 + 调用链 + 改动影响面」，少读几十个文件。
 
 > 🧬 图谱引擎来自 **[codegraph](https://github.com/colbymchenry/codegraph)**（Rust + tree-sitter，20 种语言，本地 SQLite，100% 离线）。
