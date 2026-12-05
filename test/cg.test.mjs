@@ -93,3 +93,27 @@ test('excludeFromGit：不是 git 仓库就什么都不做', async () => {
   await writeFile(path.join(dir, 'a.js'), 'export const a = 1\n')
   assert.equal(await excludeFromGit(dir), false)
 })
+
+test('同步日志：记录触发来源，路径走 DSH_HOME', async () => {
+  const os = await import('node:os')
+  const { mkdtemp, readFile } = await import('node:fs/promises')
+  const path = await import('node:path')
+  const home = await mkdtemp(path.join(os.tmpdir(), 'cg-log-'))
+  const prev = process.env.DSH_HOME
+  process.env.DSH_HOME = home
+  try {
+    const { appendSyncLog, syncLogPath } = await import('../lib/cg.js')
+    await appendSyncLog({ trigger: 'panel:sync', cwd: '/x', ms: 12, ok: true })
+    await appendSyncLog({ trigger: 'tool:explore', cwd: '/x', ms: 8, ok: false, reason: 'boom' })
+    const lines = (await readFile(syncLogPath(), 'utf8')).trim().split('\n')
+    assert.equal(lines.length, 2)
+    const first = JSON.parse(lines[0])
+    assert.equal(first.trigger, 'panel:sync')
+    assert.equal(first.ok, true)
+    assert.ok(first.at)
+    assert.match(syncLogPath(), /cache\/dsh-go-codegraph\/sync\.log$/)
+  } finally {
+    if (prev === undefined) delete process.env.DSH_HOME
+    else process.env.DSH_HOME = prev
+  }
+})
