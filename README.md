@@ -1,4 +1,4 @@
-# 🗺️ dsh-codegraph
+# 🗺️ dsh-go-codegraph
 
 **给 DSH 装一张本地代码图谱**：让 agent 一次拿到「真实源码 + 调用链 + 改动影响面」，少读几十个文件。
 
@@ -37,8 +37,8 @@ Linux（x64 / arm64）、macOS、Windows 都有预编译二进制，手机上也
 ## 🚀 装
 
 ```sh
-cp -r dsh-codegraph "$DSH_HOME/dsh-go/plugins/dsh-codegraph"
-dsh plugin --profile web add "$DSH_HOME/dsh-go/plugins/dsh-codegraph"
+cp -r dsh-go-codegraph "$DSH_HOME/dsh-go/plugins/dsh-go-codegraph"
+dsh plugin --profile web add "$DSH_HOME/dsh-go/plugins/dsh-go-codegraph"
 ```
 
 装完重启一次引擎（设置 → 引擎 → 重启引擎），状态条与面板才会出现；`lib/` 改动后同样需要重启。
@@ -77,3 +77,5 @@ dsh plugin --profile web add "$DSH_HOME/dsh-go/plugins/dsh-codegraph"
 ## 📄 License
 
 MIT
+
+> 名字里的 `go` 是为了和 npm 上已有的 `dsh-codegraph`（另一个 MCP 方案）区分开。

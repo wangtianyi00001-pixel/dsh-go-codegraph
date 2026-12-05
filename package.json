@@ -1,5 +1,5 @@
 {
-  "name": "dsh-codegraph",
+  "name": "dsh-go-codegraph",
   "version": "0.1.0",
   "type": "module",
   "main": "lib/index.js",
@@ -69,11 +69,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wangtianyi00001-pixel/dsh-codegraph.git"
+    "url": "git+https://github.com/wangtianyi00001-pixel/dsh-go-codegraph.git"
   },
-  "homepage": "https://github.com/wangtianyi00001-pixel/dsh-codegraph#readme",
+  "homepage": "https://github.com/wangtianyi00001-pixel/dsh-go-codegraph#readme",
   "bugs": {
-    "url": "https://github.com/wangtianyi00001-pixel/dsh-codegraph/issues"
+    "url": "https://github.com/wangtianyi00001-pixel/dsh-go-codegraph/issues"
   },
   "publishConfig": {
     "access": "public"
